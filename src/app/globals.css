@@ -1,0 +1,68 @@
+/* QOS design tokens. Components use ROLE names (brand, ink, paper, deep...), never raw hex,
+   so a palette change happens only in this file.
+   Palette: Option C "Bold Red" (chosen 2026-11-26) — red hero and feature bands, white buttons on red,
+   black text and footer. Keep solid red bands to 2-3 per page. */
+@import "tailwindcss";
+
+@theme {
+  /* Brand red — from the QOS logo */
+  --color-brand: #d42127;        /* Buttons, accents, highlights (white text: 5.2:1) */
+  --color-brand-hover: #b71c22;  /* Button hover */
+  --color-brand-text: #b71c22;   /* Red text/links on light backgrounds (6.6:1) */
+  --color-brand-tint: #fcebec;   /* Soft red: icon tiles, badges, banner */
+  --color-on-brand: #ffffff;     /* Text on brand red */
+
+  /* Light surfaces */
+  --color-paper: #ffffff;        /* Page background */
+  --color-paper-2: #f6f6f6;      /* Alternate section background */
+  --color-line: #e6e6e6;         /* Borders and dividers */
+  --color-ink: #1a1a1a;          /* Body text and headings */
+  --color-muted: #5c5c5c;        /* Secondary text (6.2:1 on paper-2) */
+
+  /* Feature bands (hero, process, trust band): solid red */
+  --color-deep: #b71c22;         /* Red band background (white text 6.6:1) */
+  --color-deep-2: #9e181d;       /* Cards on red bands (white text 8.1:1) */
+  --color-on-deep: #ffffff;      /* Text on red bands and footer */
+  --color-deep-accent: #ffd5d6;  /* Soft highlight on red (4.9:1) */
+  --color-deep-btn: #ffffff;     /* Primary button on red: white */
+  --color-deep-btn-fg: #b71c22;  /* ...with red text */
+  --color-footer: #1a1a1a;
+
+  --color-logo-red: #d42127;
+
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), "Cubano", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+  --container-site: 76rem;
+}
+
+/* Primary button colours switch automatically inside dark sections. */
+:root { --btn-bg: var(--color-brand); --btn-fg: var(--color-on-brand); }
+.tone-deep { --btn-bg: var(--color-deep-btn); --btn-fg: var(--color-deep-btn-fg); }
+
+/* ---- The QOS line (monoline illustrations, see components/art/LineArt.tsx) ---- */
+.lineart { width: 100%; height: auto; display: block; }
+.lineart .thread { stroke-width: 10; }
+.lineart .body > *, .lineart .body g > * { stroke: currentColor; stroke-width: 6; fill: var(--art-fill, var(--color-paper)); }
+.lineart .body .detail { stroke-width: 4; fill: none; }
+.lineart .body .accent { stroke-width: 5; fill: none; stroke: var(--art-thread); }
+.lineart .body .accent-fill { fill: var(--art-thread); stroke: none; }
+.lineart .body text { stroke: none; fill: currentColor; }
+.lineart .num { font-family: var(--font-display); font-size: 26px; }
+.lineart .label { font-family: var(--font-sans); font-size: 20px; font-weight: 600; }
+.lineart-onLight { color: var(--color-ink); --art-thread: var(--color-brand); }
+.lineart-onRed { color: rgb(255 255 255 / 0.78); --art-thread: #ffffff; }
+.lineart .thread { stroke: var(--art-thread); }
+.lineart-draw .thread { stroke-dasharray: 1; stroke-dashoffset: 1; animation: qos-draw 1.8s 0.25s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes qos-draw { to { stroke-dashoffset: 0; } }
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+.tone-deep :focus-visible, footer :focus-visible { outline-color: var(--color-on-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .lineart-draw .thread { stroke-dashoffset: 0; }
+}

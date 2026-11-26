@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+/.pnpm-store
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+# env files (never commit secrets)
+.env*
+!.env.example
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# logs
+npm-debug.log*
+pnpm-debug.log*
+# playwright
+/test-results/
+/playwright-report/
