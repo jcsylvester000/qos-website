@@ -1,8 +1,14 @@
 /** Sections reused across several pages. */
 import Link from "next/link";
+import Image from "next/image";
+import { Spotlight } from "@/components/motion/Spotlight";
+import { problems } from "@/content/problems";
 import { Check, Plus } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { LineArt, type Scene } from "@/components/art/LineArt";
+import { Photo } from "@/components/Photo";
+import { BackgroundPaths } from "@/components/motion/BackgroundPaths";
+import type { Photo as PhotoData } from "@/content/problems";
 import { SolutionIcon } from "@/components/icons";
 import { ButtonLink, H2, Lede } from "@/components/ui";
 import { processSteps, hrefFor, type Solution, type Faq } from "@/content/solutions";
@@ -12,16 +18,18 @@ import { faqSchema } from "@/content/schema";
 /** Large illustrated tiles (services). */
 export function SolutionTiles({ items }: { items: Solution[] }) {
   return (
+    <Spotlight className="contents">
     <ul className="grid gap-5 md:grid-cols-2">
       {items.map((s) => (
         <li key={s.slug}>
           <Link
             href={hrefFor(s)}
-            className="group grid h-full gap-6 rounded-[1.75rem] bg-paper-2 p-6 transition-colors [--art-fill:var(--color-paper-2)] hover:bg-brand-tint hover:[--art-fill:var(--color-brand-tint)] sm:grid-cols-[1fr_1.1fr] sm:p-8"
+            className="spotlight reveal group grid h-full gap-6 rounded-[1.75rem] bg-paper-2 p-6 transition-colors [--art-fill:var(--color-paper-2)] hover:bg-brand-tint hover:[--art-fill:var(--color-brand-tint)] sm:grid-cols-[1fr_1.1fr] sm:p-8"
           >
             <div className="flex flex-col">
               <h3 className="font-display text-2xl">{s.name}</h3>
-              <p className="mt-3 flex-1 text-muted">{s.summary}</p>
+              <p className="mt-3 font-semibold text-brand-text">{problems[s.slug]?.hook}</p>
+              <p className="mt-2 flex-1 text-muted">{s.summary}</p>
               <span className="mt-6 font-semibold text-brand-text underline decoration-2 underline-offset-4 group-hover:decoration-brand">
                 See what we build
               </span>
@@ -30,6 +38,37 @@ export function SolutionTiles({ items }: { items: Solution[] }) {
           </Link>
         </li>
       ))}
+    </ul>
+    </Spotlight>
+  );
+}
+
+/** Industry photo cards: the problem up front, the fix revealed on hover/focus (hover-preview pattern). */
+export function ProblemPhotoCards({ items }: { items: Solution[] }) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((s) => {
+        const p = problems[s.slug];
+        if (!p) return null;
+        return (
+          <li key={s.slug} className="reveal">
+            <Link href={hrefFor(s)} className="zoom group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-[1.75rem] text-paper">
+              <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" quality={60} className="object-cover" />
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/0 transition-colors duration-500 group-hover:via-deep/80 group-hover:from-deep" />
+              <span className="relative p-6">
+                <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-sm font-semibold text-brand-text">
+                  <SolutionIcon slug={s.slug} size="sm" /> {s.name}
+                </span>
+                <span className="block font-display text-2xl leading-tight">{p.hook}</span>
+                <span className="mt-0 block max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:mt-3 group-hover:max-h-40 group-hover:opacity-100 group-focus-visible:mt-3 group-focus-visible:max-h-40 group-focus-visible:opacity-100">
+                  {p.rootCause}
+                </span>
+                <span className="mt-4 block font-semibold underline decoration-2 underline-offset-4">See how we fix it</span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -76,9 +115,9 @@ export function ProcessSection({ tone = "dark", title = "How a QOS project runs"
   );
 }
 
-export function FaqSection({ topic, faqs }: { topic: string; faqs: Faq[] }) {
+export function FaqSection({ topic, faqs, tone = "alt" }: { topic: string; faqs: Faq[]; tone?: "alt" | "light" }) {
   return (
-    <Section label="FAQ" tone="alt">
+    <Section label="FAQ" tone={tone}>
       <JsonLd data={faqSchema(faqs)} />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
         <div>
@@ -88,7 +127,7 @@ export function FaqSection({ topic, faqs }: { topic: string; faqs: Faq[] }) {
             <Link href="/contact" className="font-semibold text-brand-text underline decoration-2 underline-offset-4">Ask us directly.</Link>
           </Lede>
         </div>
-        <div className="divide-y-2 divide-paper-2 rounded-[1.75rem] bg-paper">
+        <div className={`divide-y-2 rounded-[1.75rem] ${tone === "alt" ? "divide-paper-2 bg-paper" : "divide-paper bg-paper-2"}`}>
           {faqs.map((f) => (
             <details key={f.q} className="group px-6 py-2">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
@@ -134,28 +173,48 @@ export function PageHero({
   title,
   intro,
   art,
+  photo,
   facts,
+  eyebrowInH1 = false,
 }: {
+  /** When true the eyebrow is part of the H1 (keeps the SEO keyword in the heading). */
+  eyebrowInH1?: boolean;
   eyebrow: string;
   title: string;
   intro: string;
   art?: Scene;
+  photo?: PhotoData;
   facts?: string[];
 }) {
+  const side = photo ? (
+    <Photo photo={photo} priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] shadow-2xl shadow-black/30 lg:aspect-[5/4]" />
+  ) : art ? (
+    <LineArt scene={art} tone="onRed" className="mx-auto max-w-md lg:max-w-none" />
+  ) : null;
   return (
-    <Section label="Page hero" tone="dark">
-      <div className={art ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]" : "max-w-4xl"}>
+    <Section label="Page hero" tone="dark" className="relative overflow-hidden">
+      <BackgroundPaths />
+      <div className={`relative ${side ? "grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]" : "max-w-4xl"}`}>
         <div>
-          <p className="mb-4 font-semibold text-deep-accent">{eyebrow}</p>
-          <h1 className="font-display text-[2.6rem] leading-[1.02] tracking-[-0.015em] sm:text-6xl">{title}</h1>
+          {eyebrowInH1 ? (
+            <h1 className="font-display text-[2.4rem] leading-[1.04] tracking-[-0.015em] sm:text-[3.4rem]">
+              <span className="mb-4 block font-sans text-base font-semibold tracking-normal text-deep-accent sm:text-lg">{eyebrow}</span>
+              {title}
+            </h1>
+          ) : (
+            <>
+              <p className="mb-4 font-semibold text-deep-accent">{eyebrow}</p>
+              <h1 className="font-display text-[2.6rem] leading-[1.02] tracking-[-0.015em] sm:text-6xl">{title}</h1>
+            </>
+          )}
           <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-on-deep/95">{intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contact">Start a project</ButtonLink>
+            <ButtonLink href="/contact" shine>Start a project</ButtonLink>
             <ButtonLink href="#content" variant="ghost-dark">Learn more</ButtonLink>
           </div>
           {facts && <HeroFacts facts={facts} />}
         </div>
-        {art && <LineArt scene={art} tone="onRed" className="mx-auto max-w-md lg:max-w-none" />}
+        {side}
       </div>
     </Section>
   );

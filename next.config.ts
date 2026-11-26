@@ -34,7 +34,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [60, 75] },
   // Inline the (small) CSS into each page so first paint does not wait for a stylesheet request.
   experimental: { inlineCss: true },
   async headers() {

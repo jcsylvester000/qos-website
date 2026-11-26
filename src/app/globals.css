@@ -56,6 +56,70 @@
 .lineart-draw .thread { stroke-dasharray: 1; stroke-dashoffset: 1; animation: qos-draw 1.8s 0.25s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes qos-draw { to { stroke-dashoffset: 0; } }
 
+/* ---- Motion system (21st.dev-inspired patterns, implemented in CSS; all disabled for reduced motion) ---- */
+
+/* Background paths: slow flowing lines behind the hero (one continuous-stroke family, like the logo). */
+.bg-paths path { fill: none; stroke: currentColor; stroke-linecap: round; }
+/* Transform-only drift: runs on the compositor, so it never blocks the main thread. */
+.bg-paths g { animation: qos-drift 26s ease-in-out infinite alternate; transform-box: view-box; }
+@keyframes qos-drift { from { transform: translate3d(-6%, 2%, 0); } to { transform: translate3d(6%, -2%, 0); } }
+
+/* Spotlight card: a soft glow that follows the pointer (position set by <Spotlight>). */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 60%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Marquee: endless row of items; pauses on hover. */
+.marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; flex-shrink: 0; gap: 0.75rem; padding-right: 0.75rem; animation: qos-marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes qos-marquee { to { transform: translateX(-100%); } }
+
+/* Shine: a light sweep across the main call-to-action. */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: qos-shine 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes qos-shine { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 85%, 100% { transform: translateX(220%) skewX(-20deg); } }
+
+/* Count-up numbers (integers only). Animates once when scrolled into view where supported, else on load. */
+@property --num { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.count { --num: var(--to); counter-reset: num var(--num); animation: qos-count 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.count::after { content: counter(num); }
+@keyframes qos-count { from { --num: 0; } }
+
+/* Scroll reveal for section content (progressive enhancement). */
+@supports (animation-timeline: view()) {
+  .reveal { animation: qos-reveal linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+  .count { animation-timeline: view(); animation-range: entry 10% entry 60%; animation-timing-function: linear; }
+}
+@keyframes qos-reveal { from { opacity: 0; transform: translateY(28px); } }
+
+/* Photo hover zoom inside cards. */
+.zoom img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.zoom:hover img, .zoom:focus-visible img { transform: scale(1.05); }
+
+/* Beam pulse dots in the QOS Method diagram. */
+.beam-dot { filter: drop-shadow(0 0 6px var(--color-brand)); }
+
+/* Article body typography. */
+.article { font-size: 1.125rem; line-height: 1.75; }
+.article h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.15; margin: 2.5rem 0 0.75rem; }
+.article h3 { font-weight: 700; font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+.article p, .article ul, .article ol { margin: 1rem 0; }
+.article ul { list-style: disc; padding-left: 1.5rem; }
+.article ol { list-style: decimal; padding-left: 1.5rem; }
+.article li { margin: 0.35rem 0; }
+.article li::marker { color: var(--color-brand); }
+.article a { color: var(--color-brand-text); text-decoration: underline; text-underline-offset: 4px; }
+.article strong { font-weight: 700; }
+.article blockquote { border-left: 6px solid var(--color-brand); padding: 0.25rem 0 0.25rem 1.25rem; font-size: 1.25rem; font-weight: 600; }
+
 html { scroll-behavior: smooth; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
@@ -65,4 +129,9 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .lineart-draw .thread { stroke-dashoffset: 0; }
+  .marquee { flex-wrap: wrap; mask-image: none; }
+  .marquee-track { flex-wrap: wrap; }
+  .marquee-track[aria-hidden] { display: none; }
+  .beam-dot { display: none; }
+  .count { --num: var(--to); }
 }

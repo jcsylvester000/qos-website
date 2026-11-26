@@ -1,37 +1,40 @@
 /**
- * Home page (/). Goal: in 10 seconds a visitor knows what QOS builds, for whom,
- * and how to start. Primary CTA: "Start a project". Copy: src/content/pages.ts (home).
- * The hero line drawing is the page's single load animation.
+ * Home page (/), told problem-first:
+ * hero (the problem + promise) → sourced problem stats → the QOS Method (the fix) → problems by industry →
+ * services → why QOS → engagement models → insights → FAQ → call to action.
+ * Copy: src/content/pages.ts, problems.ts, articles.ts. One load animation (hero line) + scroll reveals.
  */
 import { ClipboardCheck, Clock, KeyRound, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { LineArt, type Scene } from "@/components/art/LineArt";
+import { LineArt } from "@/components/art/LineArt";
+import { BackgroundPaths } from "@/components/motion/BackgroundPaths";
+import { Marquee } from "@/components/motion/Marquee";
+import { Spotlight } from "@/components/motion/Spotlight";
 import { ButtonLink, H2, Lede } from "@/components/ui";
-import { SolutionTiles, SolutionList, ProcessSection, FaqSection, CtaBand, ExampleBlock, HeroFacts } from "@/components/sections/Shared";
-import { services, industries, engagementModels, getSolution } from "@/content/solutions";
+import { SolutionTiles, ProblemPhotoCards, FaqSection, CtaBand, HeroFacts } from "@/components/sections/Shared";
+import { ProblemBento, MethodSection } from "@/components/sections/Problem";
+import { ArticleCard } from "@/components/sections/ArticleCard";
+import { services, industries, engagementModels } from "@/content/solutions";
+import { headlineStats } from "@/content/problems";
+import { articles } from "@/content/articles";
 import { home } from "@/content/pages";
 
 const whyIcons = [ShieldCheck, ClipboardCheck, Clock, KeyRound];
 
-/** Three example projects pulled from industry pages (no client names). */
-const featured = (["healthcare", "delivery-logistics", "education"] as const)
-  .map((slug) => getSolution("industries", slug))
-  .filter((s) => s !== undefined);
-
 export default function HomePage() {
+  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
     <>
-      <Section label="Hero" tone="dark">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <Section label="Hero" tone="dark" className="relative overflow-hidden">
+        <BackgroundPaths />
+        <div className="relative grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="mb-5 font-semibold text-deep-accent">{home.badge}</p>
-            <h1 className="font-display text-[2.9rem] leading-[0.98] tracking-[-0.02em] sm:text-[4rem]">
-              {home.title}
-            </h1>
-            <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-on-deep/95 sm:text-xl">{home.intro}</p>
+            <h1 className="font-display text-[2.6rem] leading-[1.02] tracking-[-0.02em] sm:text-[3.6rem]">{home.title}</h1>
+            <p className="mt-7 max-w-[36rem] text-lg leading-relaxed text-on-deep/95">{home.intro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">Start a project</ButtonLink>
-              <ButtonLink href="/services" variant="ghost-dark">Explore services</ButtonLink>
+              <ButtonLink href="/contact" shine>Start with discovery</ButtonLink>
+              <ButtonLink href="/how-we-work" variant="ghost-dark">See the QOS Method</ButtonLink>
             </div>
             <HeroFacts facts={home.facts} />
           </div>
@@ -39,21 +42,31 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section label="Services" id="content">
-        <H2>{home.servicesTitle}</H2>
-        <Lede className="mb-10">{home.servicesIntro}</Lede>
+      <ProblemBento stats={headlineStats} title={home.problemTitle} intro={home.problemIntro} />
+
+      <MethodSection title={home.methodTitle} intro={home.methodIntro} />
+
+      <Section label="Problems by industry" tone="alt" id="content">
+        <div className="reveal max-w-3xl">
+          <H2>{home.industryProblemsTitle}</H2>
+          <Lede>{home.industryProblemsIntro}</Lede>
+        </div>
+        <div className="mt-10">
+          <ProblemPhotoCards items={industries} />
+        </div>
+      </Section>
+
+      <Section label="Services">
+        <div className="reveal">
+          <H2>{home.servicesTitle}</H2>
+          <Lede className="mb-10">{home.servicesIntro}</Lede>
+        </div>
         <SolutionTiles items={services} />
       </Section>
 
-      <Section label="Industries" tone="alt">
-        <H2>{home.industriesTitle}</H2>
-        <Lede className="mb-8">{home.industriesIntro}</Lede>
-        <SolutionList items={industries} />
-      </Section>
-
-      <Section label="Why QOS">
+      <Section label="Why QOS" tone="alt">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-          <div>
+          <div className="reveal">
             <H2>{home.whyTitle}</H2>
             <Lede>{home.whyIntro}</Lede>
           </div>
@@ -61,7 +74,7 @@ export default function HomePage() {
             {home.why.map((t, i) => {
               const Icon = whyIcons[i] ?? ShieldCheck;
               return (
-                <li key={t.title}>
+                <li key={t.title} className="reveal">
                   <Icon aria-hidden className="size-8 text-brand-text" strokeWidth={2} />
                   <h3 className="mt-3 font-display text-xl">{t.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{t.text}</p>
@@ -70,52 +83,41 @@ export default function HomePage() {
             })}
           </ul>
         </div>
+        <div className="mt-16">
+          <p className="mb-4 font-semibold text-muted">{home.techIntro}</p>
+          <Marquee items={home.tech} />
+        </div>
       </Section>
-
-      <ProcessSection title={home.processTitle} />
 
       <Section label="Engagement models">
-        <H2>{home.modelsTitle}</H2>
-        <ul className="mt-10 grid gap-10 md:grid-cols-3">
+        <H2 className="reveal">{home.modelsTitle}</H2>
+        <Spotlight className="mt-10 grid gap-5 md:grid-cols-3">
           {engagementModels.map((m) => (
-            <li key={m.name} className="border-t-[6px] border-ink pt-5">
+            <div key={m.name} className="spotlight reveal flex flex-col rounded-[1.75rem] bg-paper-2 p-7">
               <h3 className="font-display text-2xl">{m.name}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{m.text}</p>
+              <p className="mt-3 flex-1 leading-relaxed text-muted">{m.text}</p>
               <p className="mt-4 font-semibold text-brand-text">{m.bestFor}</p>
-            </li>
+            </div>
           ))}
-        </ul>
+        </Spotlight>
       </Section>
 
-      <Section label="Example projects" tone="alt">
-        <H2>{home.workTitle}</H2>
-        <Lede className="mb-10">{home.workIntro}</Lede>
-        <div className="grid gap-5 md:grid-cols-3">
-          {featured.map((s) => (
-            <article key={s.slug} className="rounded-[1.75rem] bg-paper p-6 [--art-fill:var(--color-paper)]">
-              <LineArt scene={s.slug as Scene} className="mb-4 max-h-40" />
-              <h3 className="mb-5 font-display text-xl">{s.name}</h3>
-              <ExampleBlock {...s.example} />
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      <Section label="Technology">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-end">
-          <div>
-            <H2>{home.techTitle}</H2>
-            <Lede>{home.techIntro}</Lede>
+      <Section label="Insights" tone="alt">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="reveal">
+            <H2>{home.articlesTitle}</H2>
+            <Lede>{home.articlesIntro}</Lede>
           </div>
-          <ul className="flex flex-wrap gap-3 lg:justify-end">
-            {home.tech.map((t) => (
-              <li key={t} className="rounded-full bg-paper-2 px-5 py-2.5 font-semibold">{t}</li>
-            ))}
-          </ul>
+          <ButtonLink href="/articles" variant="secondary">All articles</ButtonLink>
         </div>
+        <Spotlight className="mt-10 grid gap-6 md:grid-cols-3">
+          {latest.map((a) => (
+            <ArticleCard key={a.slug} a={a} />
+          ))}
+        </Spotlight>
       </Section>
 
-      <FaqSection topic={home.faqTopic} faqs={home.faqs} />
+      <FaqSection topic={home.faqTopic} faqs={home.faqs} tone="light" />
       <CtaBand heading={home.ctaTitle} text={home.ctaText} />
     </>
   );

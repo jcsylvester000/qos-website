@@ -21,3 +21,6 @@ pnpm-debug.log*
 # playwright
 /test-results/
 /playwright-report/
+
+# this project uses pnpm (pnpm-lock.yaml); ignore npm's lockfile
+package-lock.json

@@ -6,12 +6,22 @@ import type { Faq, Item } from "./solutions";
 
 export const home = {
   badge: "Product and application development",
-  title: "We build the apps your business runs on.",
+  title: "Most software fails before the first line of code. We start there.",
   intro:
-    "Web, mobile, SaaS and AI-powered software for healthcare, retail, education and delivery — planned with you, built securely, and owned by you.",
+    "Unclear requirements, workflows nobody mapped and testing left until the end sink more projects than bad code. QOS builds web, mobile, SaaS and AI software for healthcare, retail, education and delivery with a discovery-first process, workflow-driven builds and quality assurance at every step.",
+  problemTitle: "The real reasons software disappoints",
+  problemIntro:
+    "Across industries, the same pattern repeats: the wrong thing gets built, it does not fit how people work, or it breaks where it matters. These numbers come from independent research.",
+  methodTitle: "Three causes. Three fixes. One method.",
+  methodIntro:
+    "The QOS Method attacks the causes, not the symptoms: a client discovery workflow before design, that workflow applied to everything we build, and quality assurance from the first sprint to long after launch.",
+  industryProblemsTitle: "The problems we solve, by industry",
+  industryProblemsIntro: "Each industry fails in its own way. Pick yours to see the problem, the numbers and how we fix it.",
+  articlesTitle: "Insights",
+  articlesIntro: "Practical guides on building software that works, from discovery to launch.",
   facts: ["Clients in the Philippines and the US", "HIPAA and Data Privacy Act aware", "You own the code and the data"],
   servicesTitle: "What we build",
-  servicesIntro: "Four ways we turn ideas and manual work into software people use every day.",
+  servicesIntro: "Four ways we turn ideas and manual work into software people keep using, each built with the same method.",
   industriesTitle: "Who we build for",
   industriesIntro: "We focus on industries where reliability and privacy matter, and where good software changes how the day runs.",
   whyTitle: "Built right, built safe, built to last",
@@ -38,15 +48,15 @@ export const home = {
     { q: "Can you work with our existing team or system?", a: "Yes. We can join your developers, take over an existing codebase after a review, or connect to systems you already use." },
     { q: "Do you work with clients outside the Philippines?", a: "Yes. We work with clients in the Philippines and the United States, with meeting hours that overlap the US business day." },
   ] satisfies Faq[],
-  ctaTitle: "Have a product in mind?",
-  ctaText: "Tell us what you want to build. We'll reply within one business day with next steps.", // TBD: confirm response time
+  ctaTitle: "Tell us the problem. We'll map the fix.",
+  ctaText: "Start with a discovery call. We'll reply within one business day with next steps.", // TBD: confirm response time
 };
 
 export const hubs = {
   services: {
     eyebrow: "Services",
-    title: "Software development services",
-    intro: "Mobile apps, SaaS products, automation and AI integration — planned, designed, built and supported by one team.",
+    title: "Software that solves the problem, not just the brief",
+    intro: "Mobile apps, SaaS products, automation and AI integration. Each starts with a discovery workflow, is built around how your people work, and is quality-assured at every step.",
     approachTitle: "One team from idea to support",
     approach:
       "Every service follows the same process: we start with what your users and your business need, prove it with a prototype, build in short sprints you can review, and stay to support what we launch. You get one accountable team instead of handing work between agencies.",
@@ -54,8 +64,8 @@ export const hubs = {
   },
   industries: {
     eyebrow: "Industries",
-    title: "Software for the industries we know",
-    intro: "Healthcare, retail, education and delivery each have their own users, rules and risks. We build for them.",
+    title: "Every industry breaks in its own way",
+    intro: "Healthcare leaks data, retail loses track of stock, schools buy tools nobody uses, and delivery margins vanish in the last mile. We start with the problem, then build the fix.",
     approachTitle: "Industry knowledge, built in",
     approach:
       "We bring what we've learned about each industry's workflows and regulations into every project — patient privacy in healthcare, stock and payments in retail, student data in education, and real-time operations in delivery. That means fewer surprises and software that fits how your team actually works.",
@@ -65,8 +75,8 @@ export const hubs = {
 
 export const howWeWork = {
   eyebrow: "How we work",
-  title: "A clear process, no surprises",
-  intro: "From the first call to launch and beyond: what happens, when it happens, and what you receive at every step.",
+  title: "The QOS Method: Discover, Apply, Assure",
+  intro: "Most projects fail on requirements, fit or quality, not code. Our method fixes all three: a client discovery workflow, that workflow applied to what we build, and quality assurance at every step.",
   deliverablesTitle: "What you get at each step",
   deliverables: [
     { phase: "Discover", get: "Scope document, success measures, phased plan and estimate", give: "Goals, users, existing systems, decision-maker time" },
@@ -76,7 +86,7 @@ export const howWeWork = {
     { phase: "Support", get: "Monitoring, fixes, updates and an improvement roadmap", give: "Feedback from your users" },
   ],
   modelsTitle: "Three ways to work with us",
-  qualityTitle: "Security and quality are part of the process",
+  qualityTitle: "Assure: quality is a step, not a phase at the end",
   quality: [
     { title: "Code review on every change", text: "No code reaches your users without a second developer checking it." },
     { title: "Automated testing", text: "Tests run on every change so new features don't break old ones." },
@@ -105,7 +115,7 @@ export const about = {
   storyTitle: "Why we build",
   story: [
     "Too many businesses have been let down by software projects: apps left half-finished, systems no one can maintain, and data handled carelessly.",
-    "QOS exists to do it properly. We plan with our clients, build in the open, protect the people who use what we make, and stay to support it. Our work spans healthcare, retail, education and delivery — industries where getting it right matters.",
+    "QOS exists to do it properly. Every project follows the QOS Method: we Discover the real problem and workflow with the people who live it, Apply that workflow to what we build, and Assure quality at every step. Our work spans healthcare, retail, education and delivery — industries where getting it right matters.",
   ],
   valuesTitle: "What we stand for",
   values: [

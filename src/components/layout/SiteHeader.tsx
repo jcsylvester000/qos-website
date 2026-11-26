@@ -35,6 +35,7 @@ function MenuGroup({ label, href, items }: { label: string; href: string; items:
 const simpleLinks = [
   { label: "How We Work", href: "/how-we-work" },
   { label: "About", href: "/about" },
+  { label: "Insights", href: "/articles" },
   { label: "Contact", href: "/contact" },
 ];
 

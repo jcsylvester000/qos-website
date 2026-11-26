@@ -4,6 +4,7 @@
  */
 import { site } from "@/content/site";
 import { services, industries, hrefFor, engagementModels } from "@/content/solutions";
+import { articles } from "@/content/articles";
 
 export const dynamic = "force-static";
 
@@ -14,7 +15,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    "QOS plans, designs, builds and supports software with one accountable team. Security, privacy (Philippine Data Privacy Act, HIPAA safeguards for US health projects) and human oversight of AI are built into every project. Clients own their code and data.",
+    "QOS plans, designs, builds and supports software with one accountable team, using the QOS Method: Discover (a client discovery workflow before design), Apply (the mapped workflow built into the system) and Assure (quality assurance at every step). Security, privacy (Philippine Data Privacy Act, HIPAA safeguards for US health projects) and human oversight of AI are built in. Clients own their code and data.",
     "",
     "## Services",
     ...services.map(line),
@@ -24,6 +25,9 @@ export function GET() {
     "",
     "## Ways to work with QOS",
     ...engagementModels.map((m) => `- ${m.name}: ${m.text}`),
+    "",
+    "## Insights",
+    ...articles.map((a) => `- [${a.title}](${site.url}/articles/${a.slug}): ${a.description}`),
     "",
     "## More",
     `- [How we work](${site.url}/how-we-work): process, deliverables, quality and security practices`,

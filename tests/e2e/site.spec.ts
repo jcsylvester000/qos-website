@@ -23,6 +23,11 @@ const routes = [
   "/how-we-work",
   "/about",
   "/contact",
+  "/articles",
+  "/articles/why-software-projects-fail-before-coding",
+  "/articles/why-ai-pilots-fail",
+  "/articles/cost-of-failed-deliveries",
+  "/articles/healthcare-software-privacy-by-design",
   "/privacy",
   "/terms",
 ];
@@ -59,7 +64,7 @@ test("navigation reaches every service and industry page", async ({ page, isMobi
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /Healthcare/ }).click();
   }
   await expect(page).toHaveURL(/\/industries\/healthcare$/);
-  await expect(page.locator("h1")).toHaveText("Healthcare software development");
+  await expect(page.locator("h1")).toContainText("Healthcare software development");
 });
 
 test("FAQ answers open and structured data is valid JSON", async ({ page }) => {
@@ -78,7 +83,24 @@ test("SEO files are served", async ({ request }) => {
     expect(res.status(), path).toBe(200);
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<url>/g)?.length).toBe(16);
+  expect(sitemap.match(/<url>/g)?.length).toBe(21);
+});
+
+test("every statistic links to a source", async ({ page }) => {
+  await page.goto("/");
+  const figures = page.locator("figure:has(figcaption a)");
+  expect(await figures.count()).toBeGreaterThanOrEqual(4);
+  for (const href of await page.locator("figcaption a").evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+    expect(href).toMatch(/^https:\/\//);
+  }
+});
+
+test("articles render with Article structured data", async ({ page }) => {
+  await page.goto("/articles/why-ai-pilots-fail");
+  await expect(page.locator(".article h2").first()).toBeVisible();
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const types = blocks.flatMap((b) => [JSON.parse(b)].flat().map((x: { "@type": string }) => x["@type"]));
+  expect(types).toContain("Article");
 });
 
 test("security headers are set", async ({ request }) => {

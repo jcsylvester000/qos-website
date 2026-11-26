@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function IndustriesPage() {
-  return <Hub copy={hubs.industries} items={industries} other={services} />;
+  return <Hub copy={hubs.industries} items={industries} other={services} photoCards />;
 }

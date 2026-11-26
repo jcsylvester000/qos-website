@@ -5,10 +5,13 @@ export function ButtonLink({
   href,
   children,
   variant = "primary",
+  shine = false,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "secondary" | "ghost-dark";
+  /** Light sweep animation; use once per page on the main call to action. */
+  shine?: boolean;
 }) {
   const base =
     "inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-colors";
@@ -18,7 +21,7 @@ export function ButtonLink({
     "ghost-dark": "border-2 border-on-deep/40 text-on-deep hover:border-on-deep",
   }[variant];
   return (
-    <Link href={href} className={`${base} ${styles}`}>
+    <Link href={href} className={`${base} ${styles} ${shine ? "btn-shine" : ""}`}>
       {children}
     </Link>
   );

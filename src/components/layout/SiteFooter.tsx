@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 const company = [
   { label: "How We Work", href: "/how-we-work" },
   { label: "About QOS", href: "/about" },
+  { label: "Insights", href: "/articles" },
   { label: "Contact", href: "/contact" },
 ];
 const legal = [

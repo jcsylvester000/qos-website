@@ -2,9 +2,11 @@
 import type { Metadata } from "next";
 import { CalendarClock, LayoutDashboard, MessagesSquare } from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { LineArt } from "@/components/art/LineArt";
 import { H2, Lede } from "@/components/ui";
 import { PageHero, FaqSection, CtaBand } from "@/components/sections/Shared";
+import { ProblemBento, MethodSection } from "@/components/sections/Problem";
+import { headlineStats, photos } from "@/content/problems";
+import { Photo } from "@/components/Photo";
 import { engagementModels } from "@/content/solutions";
 import { howWeWork as c } from "@/content/pages";
 
@@ -19,7 +21,9 @@ const commsIcons = [CalendarClock, LayoutDashboard, MessagesSquare];
 export default function HowWeWorkPage() {
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} art="process" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} photo={photos.workshop} />
+      <ProblemBento stats={headlineStats} title="Why we work this way" intro="Independent research keeps finding the same causes of failed software. The QOS Method is designed around them." />
+      <MethodSection title="Discover. Apply. Assure." intro="Three steps, each with a clear output you can review. No step is skipped, whatever the size of the project." />
       <Section label="Deliverables" id="content">
         <H2>{c.deliverablesTitle}</H2>
         <div role="region" aria-label="Deliverables by phase" tabIndex={0} className="mt-10 overflow-x-auto rounded-[1.5rem] bg-paper-2">
@@ -46,7 +50,7 @@ export default function HowWeWorkPage() {
           </table>
         </div>
       </Section>
-      <Section label="Engagement models">
+      <Section label="Engagement models" tone="alt">
         <H2>{c.modelsTitle}</H2>
         <ul className="mt-10 grid gap-10 md:grid-cols-3">
           {engagementModels.map((m) => (
@@ -58,7 +62,7 @@ export default function HowWeWorkPage() {
           ))}
         </ul>
       </Section>
-      <Section label="Quality and security" tone="alt">
+      <Section label="Quality and security">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <H2>{c.qualityTitle}</H2>
@@ -71,10 +75,10 @@ export default function HowWeWorkPage() {
               ))}
             </ul>
           </div>
-          <LineArt scene="pipeline" className="mx-auto max-w-md" />
+          <Photo photo={photos.qa} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3]" />
         </div>
       </Section>
-      <Section label="Communication">
+      <Section label="Communication" tone="alt">
         <H2>{c.commsTitle}</H2>
         <ul className="mt-10 grid gap-10 md:grid-cols-3">
           {c.comms.map((t, i) => {
@@ -90,7 +94,7 @@ export default function HowWeWorkPage() {
         </ul>
         <Lede className="mt-10">Every sprint ends with a demo you can click through yourself, not a slide deck.</Lede>
       </Section>
-      <FaqSection topic={c.faqTopic} faqs={c.faqs} />
+      <FaqSection topic={c.faqTopic} faqs={c.faqs} tone="light" />
       <CtaBand />
     </>
   );

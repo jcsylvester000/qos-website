@@ -17,16 +17,18 @@ export function Section({
   label,
   tone = "light",
   id,
+  className = "",
   children,
 }: {
   /** Accessible name for the section landmark. */
   label: string;
   tone?: Tone;
   id?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-label={label} className={`py-16 sm:py-24 ${toneClass[tone]}`}>
+    <section id={id} aria-label={label} className={`py-16 sm:py-24 ${toneClass[tone]} ${className}`}>
       <Container>{children}</Container>
     </section>
   );
